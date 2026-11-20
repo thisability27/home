@@ -1,0 +1,126 @@
+:root {
+  color-scheme: light dark;
+  --background: #f7f5fc;
+  --ink: #1c1b33;
+  --muted: #55536b;
+  --navy: #2b3190;
+  --button-text: #fff;
+  --focus: #966a29;
+  --staff: #218398;
+  --logo-paper: #fffdfa;
+  --logo-border: #e2dbef;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #14132a;
+    --ink: #f1effb;
+    --muted: #c7c3e0;
+    --navy: #aab1ff;
+    --button-text: #14132a;
+    --focus: #e0b567;
+    --staff: #4cc6e2;
+    --logo-border: #aaa2bd;
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--background);
+  color: var(--ink);
+  font: 1rem / 1.65 system-ui, sans-serif;
+}
+
+.landing {
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  min-block-size: 100svh;
+  max-inline-size: 68rem;
+  margin-inline: auto;
+  padding: clamp(2rem, 7vw, 5rem) 1.25rem;
+  gap: clamp(1.75rem, 5vw, 3rem);
+}
+
+.identity {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  justify-items: center;
+  inline-size: min(100%, 57rem);
+}
+
+.identity::before {
+  position: absolute;
+  z-index: -1;
+  inset: 41% 0 auto;
+  block-size: 2.375rem;
+  background: repeating-linear-gradient(
+    to bottom,
+    var(--staff) 0 1px,
+    transparent 1px 0.5625rem
+  );
+  mask-image: linear-gradient(to right, transparent, #000 20% 80%, transparent);
+  opacity: .52;
+  content: "";
+}
+
+.logo-card {
+  inline-size: min(79%, 23rem);
+  padding: clamp(.75rem, 3.5vw, 2rem);
+  border: 1px solid var(--logo-border);
+  border-radius: 2rem 2rem 4.5rem 2rem;
+  background: var(--logo-paper);
+}
+
+.logo-card img {
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
+}
+
+.intro {
+  max-inline-size: 42rem;
+  text-align: center;
+}
+
+h1 {
+  margin: 0;
+  color: var(--navy);
+  font: 700 clamp(2rem, 5.8vw, 3.75rem) / 1.08 "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+  letter-spacing: -.025em;
+  text-wrap: balance;
+}
+
+p {
+  max-inline-size: 42ch;
+  margin: .9rem auto 1.5rem;
+  color: var(--muted);
+  font-size: clamp(1rem, 2.2vw, 1.125rem);
+  text-wrap: pretty;
+}
+
+.visit {
+  display: inline-block;
+  padding: .75rem 1.35rem;
+  border: 2px solid var(--navy);
+  border-radius: 999px;
+  background: var(--navy);
+  color: var(--button-text);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.visit:hover {
+  background: var(--background);
+  color: var(--navy);
+}
+
+.visit:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 4px;
+}
